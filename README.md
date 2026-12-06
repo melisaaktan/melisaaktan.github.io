@@ -26,3 +26,9 @@ Contact page: Minimal Social Connect with five platform icons and profile overla
 
 ## V010
 Removed Blog from Contact.
+
+## V011
+Stethoscope with Home label replaces duplicate nav Home on all pages. Profile portrait is static and excluded from photo overlay.
+
+## V012
+All HTML-embedded photographs and logo images now reference existing files under assets/images. No image files changed. Photo viewer and page styling remain unchanged.
