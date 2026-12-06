@@ -1,6 +1,6 @@
 /* V044: shared modal sizing; existing narrow dialogs never grow. */
 :root{--ma-overlay-width:65vw;--ma-overlay-edge:12px;--ma-overlay-height:calc(100dvh - 24px)}
-dialog.photo-viewer,dialog.career-overlay,dialog.contact-overlay,dialog.pre-education-dialog{box-sizing:border-box;width:min(var(--ma-overlay-width),var(--ma-overlay-cap),calc(100vw - 2 * var(--ma-overlay-edge)));max-width:calc(100vw - 2 * var(--ma-overlay-edge));max-height:calc(100vh - 24px);max-height:var(--ma-overlay-height);margin:auto;overflow:auto;overflow-wrap:anywhere}
+dialog.photo-viewer,dialog.career-overlay,dialog.contact-overlay,dialog.pre-education-dialog,dialog.academic-details-dialog{box-sizing:border-box;width:min(var(--ma-overlay-width),var(--ma-overlay-cap),calc(100vw - 2 * var(--ma-overlay-edge)));max-width:calc(100vw - 2 * var(--ma-overlay-edge));max-height:calc(100vh - 24px);max-height:var(--ma-overlay-height);margin:auto;overflow:auto;overflow-wrap:anywhere}
 dialog.photo-viewer{--ma-overlay-cap:960px;padding:12px}
 dialog.pre-education-dialog{--ma-overlay-cap:820px}
 dialog.career-overlay,dialog.contact-overlay{--ma-overlay-cap:520px}
