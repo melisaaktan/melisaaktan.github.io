@@ -1,37 +1,37 @@
-/* MA automatic version check. Keep this file stable across releases. */
+/* V048: check releases in the background; never interrupt a rendered page. */
 (() => {
   const local = Number(document.querySelector('meta[name="ma-version"]')?.content);
-  if (!Number.isInteger(local) || !local || !/^https?:$/.test(location.protocol)) return;
-  let checking = false, navigating = false;
+  if (!Number.isSafeInteger(local) || local < 1 || !/^https?:$/.test(location.protocol)) return;
+  let latest = local, checking = false;
+  try { latest = Math.max(local, Number(sessionStorage.getItem('ma-latest-release')) || 0); } catch (_) {}
+  const pages = new Set(['index.html','academic-portfolio.html','professional-experience.html','contact.html']);
+  function updateLinks() {
+    if (latest <= local) return;
+    for (const a of document.querySelectorAll('a[href]')) {
+      const u = new URL(a.href, document.baseURI);
+      if (u.origin !== location.origin || !pages.has(u.pathname.split('/').pop())) continue;
+      // Preserve overlay triggers, which use exact href selectors at initialization.
+      if (a.getAttribute('aria-haspopup') === 'dialog' || /(?:professional-experience|contact)\.html$/.test(u.pathname)) continue;
+      u.searchParams.set('v', String(latest));
+      u.searchParams.delete('_refresh');
+      a.href = u.href;
+    }
+  }
   async function check() {
-    if (checking || navigating || document.visibilityState === 'hidden') return;
+    if (checking || document.visibilityState === 'hidden') return;
     checking = true;
     try {
-      const versionURL = new URL('config/version.json', document.baseURI);
-      versionURL.searchParams.set('_', Date.now().toString());
-      const response = await fetch(versionURL, {cache:'no-store'});
+      const u = new URL('config/version.json', document.baseURI);
+      u.searchParams.set('_', String(Date.now()));
+      const response = await fetch(u, {cache:'no-store'});
       if (!response.ok) return;
       const remote = Number((await response.json()).version);
-      if (!Number.isSafeInteger(remote) || remote <= local) return;
-      if (document.querySelector('dialog[open]')) return;
-      const target = new URL(location.href);
-      if (target.searchParams.get('v') === String(remote)) return;
-      target.searchParams.set('v', String(remote));
-      target.searchParams.set('_refresh', Date.now().toString());
-      // Confirm this exact page has reached the same deployment before navigating.
-      const page = await fetch(target, {cache:'no-store'});
-      if (!page.ok) return;
-      const doc = new DOMParser().parseFromString(await page.text(),'text/html');
-      if (Number(doc.querySelector('meta[name="ma-version"]')?.content) !== remote) return;
-      if (document.querySelector('dialog[open]')) return;
-      navigating = true;
-      location.replace(target.href);
-    } catch (_) { /* Temporary network or deployment errors: retry later. */ }
-    finally { checking = false; }
+      if (!Number.isSafeInteger(remote) || remote < 1) return;
+      latest = Math.max(local, remote);
+      try { sessionStorage.setItem('ma-latest-release', String(latest)); } catch (_) {}
+      updateLinks();
+    } catch (_) {} finally { checking = false; }
   }
-  window.addEventListener('focus',check);
-  window.addEventListener('pageshow',check);
-  document.addEventListener('visibilitychange',check);
-  setInterval(check, 60000);
-  check();
+  function start() { updateLinks(); setTimeout(check, 3000); setInterval(check, 60000); }
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start, {once:true});
 })();
