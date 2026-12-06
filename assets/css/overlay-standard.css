@@ -1,0 +1,12 @@
+/* V044: shared modal sizing; existing narrow dialogs never grow. */
+:root{--ma-overlay-width:65vw;--ma-overlay-edge:12px;--ma-overlay-height:calc(100dvh - 24px)}
+dialog.photo-viewer,dialog.career-overlay,dialog.contact-overlay,dialog.pre-education-dialog{box-sizing:border-box;width:min(var(--ma-overlay-width),var(--ma-overlay-cap),calc(100vw - 2 * var(--ma-overlay-edge)));max-width:calc(100vw - 2 * var(--ma-overlay-edge));max-height:calc(100vh - 24px);max-height:var(--ma-overlay-height);margin:auto;overflow:auto;overflow-wrap:anywhere}
+dialog.photo-viewer{--ma-overlay-cap:960px;padding:12px}
+dialog.pre-education-dialog{--ma-overlay-cap:820px}
+dialog.career-overlay,dialog.contact-overlay{--ma-overlay-cap:520px}
+.photo-viewer .viewer-content{grid-template-columns:minmax(0,1fr);gap:8px}
+.photo-viewer .viewer-details{padding:8px 4px 4px}
+.photo-viewer .viewer-image img,.photo-viewer .viewer-image video{max-width:100%;object-fit:contain;object-position:center;height:auto;max-height:min(60vh,720px)}
+.photo-viewer .viewer-toolbar{gap:8px;flex-wrap:wrap}
+@media(max-width:900px){:root{--ma-overlay-width:85vw}}
+@media(max-width:600px){:root{--ma-overlay-width:calc(100vw - 24px)}dialog.photo-viewer{padding:8px}.photo-viewer .viewer-toolbar button{padding:6px 10px}}
