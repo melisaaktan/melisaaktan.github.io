@@ -1,0 +1,100 @@
+[
+  {
+    "category": "Education",
+    "location": "Ukraine · Kyiv",
+    "title": "Political Science",
+    "description": "Taras Shevchenko National University of Kyiv, Faculty of Philosophy. Academic encounters with Professor Anatolii Konversky and Professor Larysa Komakha.",
+    "images": [
+      "assets/images/gallery-02.jpg",
+      "assets/images/gallery-03.jpg",
+      "assets/images/gallery-04.jpg",
+      "assets/images/gallery-05.jpg",
+      "assets/images/gallery-06.jpg"
+    ]
+  },
+  {
+    "category": "Education",
+    "location": "Ukraine · Kyiv",
+    "title": "Medicine",
+    "description": "Bogomolets National Medical University.",
+    "images": [
+      "assets/images/gallery-07.jpg",
+      "assets/images/gallery-08.jpg",
+      "assets/images/gallery-09.jpg",
+      "assets/images/gallery-10.jpg",
+      "assets/images/gallery-11.jpg"
+    ]
+  },
+  {
+    "category": "Conferences",
+    "location": "Germany · Berlin",
+    "title": "World Health Summit",
+    "description": "International healthcare cooperation, education and research; meetings with Prof. Axel Radlach Pries, Prof. Kemalettin Aydın and Prof. Mustafa Gerek.",
+    "images": [
+      "assets/images/gallery-13.jpg",
+      "assets/images/gallery-14.jpg"
+    ]
+  },
+  {
+    "category": "Clinical",
+    "location": "Bosnia and Herzegovina · Sarajevo",
+    "title": "Diagnostic & Interventional Radiology",
+    "description": "KCUS, BoHeMSA/IFMSA. Observation of diagnostic imaging and interventional techniques under clinical guidance from Assoc. Prof. Jasmina Bajrović, Dr. Odej Ali Abud and Dr. Muris Becircic.",
+    "images": [
+      "assets/images/gallery-15.jpg",
+      "assets/images/gallery-16.jpg"
+    ]
+  },
+  {
+    "category": "Clinical",
+    "location": "Lithuania · Kaunas",
+    "title": "Paediatrics",
+    "description": "Clinical training at LUHS Kauno Klinikos.",
+    "images": [
+      "assets/images/gallery-17.jpg"
+    ]
+  },
+  {
+    "category": "Research",
+    "location": "Greece · Heraklion",
+    "title": "Molecular Pharmacology",
+    "description": "University of Crete, CRF and GnRH receptor research under Prof. Georgios Liapakis.",
+    "images": [
+      "assets/images/gallery-18.jpg"
+    ]
+  },
+  {
+    "category": "Conferences",
+    "location": "Romania · Cluj-Napoca",
+    "title": "Carpathian Camp",
+    "description": "FASMR Romania / IFMSA, international networking and professional development.",
+    "images": [
+      "assets/images/gallery-19.jpg"
+    ]
+  },
+  {
+    "category": "Conferences",
+    "location": "Lithuania · Vilnius",
+    "title": "European Regional Meeting",
+    "description": "Healthcare policy, leadership and intercultural collaboration.",
+    "images": [
+      "assets/images/gallery-20.jpg"
+    ]
+  },
+  {
+    "category": "Education",
+    "location": "Czech Republic · Prague",
+    "title": "European Summer School",
+    "description": "Politics, Media and Campaigning Studies.",
+    "images": [
+      "assets/images/gallery-21.jpg"
+    ]
+  },
+  {
+    "category": "Research",
+    "location": "Japan · Tokyo",
+    "title": "Global Health Research",
+    "description": "Academic exchange with Dr. Myo Nyein Aung at Juntendo University.",
+    "images": []
+  }
+]
