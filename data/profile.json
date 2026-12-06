@@ -1,0 +1,26 @@
+{
+  "name": "Melisa Aktan",
+  "status": "Medical Student",
+  "biography": [
+    {
+      "title": "About Me",
+      "text": "Born and raised in Kyiv, Ukraine, Melisa Aktan has developed a multidisciplinary academic background combining medicine, political science, public engagement and international cooperation."
+    },
+    {
+      "title": "Academic Background",
+      "text": "Melisa is pursuing medicine at Bogomolets National Medical University and holds a degree in Political Science from the Faculty of Philosophy at Taras Shevchenko National University of Kyiv."
+    },
+    {
+      "title": "Professional Leadership",
+      "text": "National Public Relations Officer at UMSA and Head of International Communication at IAPSS Ukraine."
+    },
+    {
+      "title": "International Experience",
+      "text": "Academic and clinical exchanges, molecular pharmacology research, international meetings and global health dialogue across Europe and Japan."
+    },
+    {
+      "title": "Early Education & Personal Development",
+      "text": "International Lyceum of IAPM, Ukrainian-American International Lyceum Meridian, Kyiv Children’s Music School No. 7 (piano), and European Resuscitation Council Basic Life Support certification."
+    }
+  ]
+}

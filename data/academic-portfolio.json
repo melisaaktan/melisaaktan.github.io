@@ -1,0 +1,72 @@
+[
+  {
+    "category": "Education",
+    "location": "Ukraine · Kyiv",
+    "title": "Political Science",
+    "description": "Taras Shevchenko National University of Kyiv, Faculty of Philosophy. Academic encounters with Professor Anatolii Konversky and Professor Larysa Komakha.",
+    "images": []
+  },
+  {
+    "category": "Education",
+    "location": "Ukraine · Kyiv",
+    "title": "Medicine",
+    "description": "Bogomolets National Medical University.",
+    "images": []
+  },
+  {
+    "category": "Conferences",
+    "location": "Germany · Berlin",
+    "title": "World Health Summit",
+    "description": "International healthcare cooperation, education and research; meetings with Prof. Axel Radlach Pries, Prof. Kemalettin Aydın and Prof. Mustafa Gerek.",
+    "images": []
+  },
+  {
+    "category": "Clinical",
+    "location": "Bosnia and Herzegovina · Sarajevo",
+    "title": "Diagnostic & Interventional Radiology",
+    "description": "KCUS, BoHeMSA/IFMSA. Observation of diagnostic imaging and interventional techniques under clinical guidance from Assoc. Prof. Jasmina Bajrović, Dr. Odej Ali Abud and Dr. Muris Becircic.",
+    "images": []
+  },
+  {
+    "category": "Clinical",
+    "location": "Lithuania · Kaunas",
+    "title": "Paediatrics",
+    "description": "Clinical training at LUHS Kauno Klinikos.",
+    "images": []
+  },
+  {
+    "category": "Research",
+    "location": "Greece · Heraklion",
+    "title": "Molecular Pharmacology",
+    "description": "University of Crete, CRF and GnRH receptor research under Prof. Georgios Liapakis.",
+    "images": []
+  },
+  {
+    "category": "Conferences",
+    "location": "Romania · Cluj-Napoca",
+    "title": "Carpathian Camp",
+    "description": "FASMR Romania / IFMSA, international networking and professional development.",
+    "images": []
+  },
+  {
+    "category": "Conferences",
+    "location": "Lithuania · Vilnius",
+    "title": "European Regional Meeting",
+    "description": "Healthcare policy, leadership and intercultural collaboration.",
+    "images": []
+  },
+  {
+    "category": "Education",
+    "location": "Czech Republic · Prague",
+    "title": "European Summer School",
+    "description": "Politics, Media and Campaigning Studies.",
+    "images": []
+  },
+  {
+    "category": "Research",
+    "location": "Japan · Tokyo",
+    "title": "Global Health Research",
+    "description": "Academic exchange with Dr. Myo Nyein Aung at Juntendo University.",
+    "images": []
+  }
+]
