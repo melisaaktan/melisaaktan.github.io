@@ -1,0 +1,13 @@
+/* V078 — fixed shared photo overlay; 800ms crossfade */
+dialog.photo-viewer{height:min(88vh,900px);height:min(88dvh,900px);overflow:hidden;padding:12px}
+dialog.photo-viewer[open]{display:flex;flex-direction:column}
+dialog.photo-viewer .viewer-toolbar{flex:none;margin-bottom:8px;min-height:40px}
+dialog.photo-viewer .viewer-content{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(90px,28%);gap:10px;flex:1;min-height:0;align-items:stretch}
+dialog.photo-viewer .viewer-image{position:relative;min-width:0;min-height:0;overflow:hidden;background:#e8efed;border-radius:10px;isolation:isolate}
+dialog.photo-viewer .viewer-image .photo-layer{position:absolute;inset:0;overflow:hidden;background:#e8efed}
+dialog.photo-viewer .viewer-image .photo-layer::before{content:"";position:absolute;inset:-20px;background-image:var(--photo-backdrop);background-position:center;background-size:cover;filter:blur(20px);opacity:.7}
+dialog.photo-viewer .viewer-image .photo-layer img{position:relative;display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:center;background:transparent;border-radius:0}
+dialog.photo-viewer .viewer-image>video{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;background:#111}
+dialog.photo-viewer .viewer-details{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:8px 4px 4px}
+dialog.photo-viewer .viewer-details h2{margin:4px 0}
+@media(max-width:600px){dialog.photo-viewer{padding:8px;height:min(90vh,900px);height:min(90dvh,900px)}dialog.photo-viewer .viewer-content{grid-template-rows:minmax(0,1fr) minmax(95px,34%);gap:6px}}
