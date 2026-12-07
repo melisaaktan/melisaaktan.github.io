@@ -1,0 +1,4 @@
+/* V074 — prevent selection and mobile image callouts; no warning UI. */
+body{-webkit-user-select:none;user-select:none}
+input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-select:text}
+img,video{-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none}
