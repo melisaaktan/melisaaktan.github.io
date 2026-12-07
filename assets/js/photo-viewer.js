@@ -11,12 +11,11 @@
   const layers=[...dialog.querySelectorAll('.photo-layer')];
   const video=dialog.querySelector('video');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  function update(source,index) {
-    selected=index;
+  function renderDetails(panel,source) {
     const card=source.card;
-    dialog.querySelector('[data-caption]').textContent=card?.querySelector('h3')?.textContent||source.alt;
-    dialog.querySelector('[data-location]').textContent=card?.querySelector('.eyebrow')?.textContent||'';
-    const description=dialog.querySelector('[data-description]');
+    panel.querySelector('[data-caption]').textContent=card?.querySelector('h3')?.textContent||source.alt;
+    panel.querySelector('[data-location]').textContent=card?.querySelector('.eyebrow')?.textContent||'';
+    const description=panel.querySelector('[data-description]');
     const filename=new URL(source.url,document.baseURI).pathname.split('/').pop();
     const caption=photoCaptions[filename]||'';
     description.replaceChildren();
@@ -24,6 +23,44 @@
       if(part.startsWith('**')&&part.endsWith('**')){const strong=document.createElement('strong');strong.textContent=part.slice(2,-2);description.append(strong);}
       else description.append(document.createTextNode(part));
     });
+  }
+  const details=dialog.querySelector('.viewer-details');
+  const content=dialog.querySelector('.viewer-content');
+  const allSources=images.flatMap(image=>{
+    const card=image.closest('article');
+    return JSON.parse(card.dataset.topicPhotos).map(url=>({url,alt:image.alt,card}));
+  });
+  function fitDetails(){
+    if(!dialog.open)return;
+    const width=content.clientWidth;
+    if(!width)return;
+    const probe=details.cloneNode(true);
+    probe.classList.add('viewer-measure');
+    probe.setAttribute('aria-hidden','true');
+    probe.style.width=width+'px';
+    content.append(probe);
+    let largest=0;
+    try{
+      for(const source of allSources){
+        renderDetails(probe,source);
+        largest=Math.max(largest,probe.getBoundingClientRect().height);
+      }
+    }finally{probe.remove();}
+    const available=content.clientHeight;
+    const gap=parseFloat(getComputedStyle(content).rowGap)||0;
+    const minImage=Math.min(100,Math.max(44,available*.23));
+    const cap=Math.max(0,available-gap-minImage);
+    const needed=Math.max(80,Math.ceil(largest)+3);
+    content.style.setProperty('--viewer-text-height',Math.min(needed,cap)+'px');
+    details.classList.toggle('viewer-needs-scroll',needed>cap);
+  }
+  let fitFrame=0;
+  function scheduleFit(){if(!dialog.open||fitFrame)return;fitFrame=requestAnimationFrame(()=>{fitFrame=0;fitDetails();});}
+  window.addEventListener('resize',scheduleFit,{passive:true});
+  if(document.fonts)document.fonts.ready.then(scheduleFit);
+  function update(source,index) {
+    selected=index;
+    renderDetails(details,source);
     dialog.querySelector('.viewer-details').scrollTop=0;
     dialog.querySelector('[data-count]').textContent=(index+1)+' / '+group.length;
     for(const b of dialog.querySelectorAll('[data-prev],[data-next]'))b.disabled=group.length<2;
@@ -70,7 +107,7 @@
     const open=trigger=>{
       opener=trigger;group=JSON.parse(card.dataset.topicPhotos).map(url=>({url,alt:image.alt,card}));
       selected=0;active=-1;busy=false;layers.forEach(layer=>layer.hidden=true);
-      dialog.showModal();show(0);
+      dialog.showModal();fitDetails();show(0);
     };
     button.addEventListener('click',()=>open(button));
     const arrow=card.querySelector('.highlight-link');

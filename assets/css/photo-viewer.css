@@ -11,3 +11,12 @@ dialog.photo-viewer .viewer-image>video{position:absolute;inset:0;width:100%;hei
 dialog.photo-viewer .viewer-details{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:8px 4px 4px}
 dialog.photo-viewer .viewer-details h2{margin:4px 0}
 @media(max-width:600px){dialog.photo-viewer{padding:8px;height:min(90vh,900px);height:min(90dvh,900px)}dialog.photo-viewer .viewer-content{grid-template-rows:minmax(0,1fr) minmax(95px,34%);gap:6px}}
+
+/* V079 — reserve enough text space for the longest caption before showing any image. */
+dialog.photo-viewer .viewer-content{position:relative;grid-template-rows:minmax(0,1fr) var(--viewer-text-height,28%)}
+dialog.photo-viewer .viewer-details{overflow:visible;scrollbar-gutter:auto;padding:4px 4px 5px}
+dialog.photo-viewer .viewer-details p{margin:5px 0 0;line-height:1.45}
+dialog.photo-viewer .viewer-details h2{margin:3px 0;font-size:22px;line-height:1.2}
+dialog.photo-viewer .viewer-details.viewer-needs-scroll{overflow:auto;scrollbar-gutter:stable}
+dialog.photo-viewer .viewer-details.viewer-measure{position:absolute;top:0;left:0;visibility:hidden;pointer-events:none;box-sizing:border-box;height:auto;min-height:0;max-height:none;overflow:visible;scrollbar-gutter:auto}
+@media(max-width:600px){dialog.photo-viewer .viewer-content{grid-template-rows:minmax(0,1fr) var(--viewer-text-height,34%)}dialog.photo-viewer .viewer-details h2{font-size:19px}}
