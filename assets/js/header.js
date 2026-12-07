@@ -1,4 +1,4 @@
-/* Single shared header — V064. Run before page overlay handlers. */
+/* Single shared header — V065. Run before page overlay handlers. */
 (() => {
   const header = document.querySelector('[data-ma-header]');
   if (!header) return;
