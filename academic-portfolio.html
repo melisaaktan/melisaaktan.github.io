@@ -241,6 +241,7 @@ main .portfolio-toolbar{margin-top:10px;margin-bottom:10px}
    // Measure every category at the same column width; restore selection synchronously.
    const states=cards.map(c=>c.hidden);
    let chrome=0,photo=Infinity;
+   const categoryHeights=[];
    try{
      cards.forEach(c=>c.hidden=false);
      for(const card of cards){
@@ -255,6 +256,7 @@ main .portfolio-toolbar{margin-top:10px;margin-bottom:10px}
          if(child!==img)h+=child.getBoundingClientRect().height;
        }
        chrome=Math.max(chrome,h);
+       if(!states[cards.indexOf(card)])categoryHeights.push(h);
        photo=Math.min(photo,img.getBoundingClientRect().height);
      }
    }finally{cards.forEach((c,i)=>c.hidden=states[i]);}
@@ -262,12 +264,24 @@ main .portfolio-toolbar{margin-top:10px;margin-bottom:10px}
    const top=grid.getBoundingClientRect().top+window.scrollY;
    const bottom=parseFloat(getComputedStyle(main).paddingBottom)+footer.getBoundingClientRect().height;
    const available=Math.floor(viewport-top-bottom-4);
-   const imageHeight=Math.min(Math.floor(photo),Math.floor(available-chrome-2));
+   const originalImageHeight=Math.min(Math.floor(photo),Math.floor(available-chrome-2));
+   const cardHeight=Math.ceil(chrome+originalImageHeight);
+   const categoryChrome=Math.max(...categoryHeights);
+   const imageHeight=Math.floor(cardHeight-categoryChrome-3);
    // Very short screens keep natural scroll rather than clipping text or hiding content.
-   if(!Number.isFinite(imageHeight)||imageHeight<72)return;
-   grid.style.setProperty('--ma-filter-card-height',Math.ceil(chrome+imageHeight)+'px');
+   if(!Number.isFinite(imageHeight)||originalImageHeight<72||imageHeight<72)return;
+   grid.style.setProperty('--ma-filter-card-height',cardHeight+'px');
    grid.style.setProperty('--ma-filter-photo-height',imageHeight+'px');
    grid.classList.add('ma-filter-fit');
+   // Verify the actual rendered card content and avoid overflow from rounding or wrapping.
+   const visible=cards.filter(c=>!c.hidden);
+   let current=imageHeight;
+   for(let i=0;i<3;i++){
+     const overflow=Math.max(0,...visible.map(c=>c.scrollHeight-c.clientHeight));
+     if(overflow<=1)break;
+     current=Math.max(72,current-overflow-2);
+     grid.style.setProperty('--ma-filter-photo-height',current+'px');
+   }
  }
  function schedule(){cancelAnimationFrame(frame);frame=requestAnimationFrame(fit);}
  document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{if(desktop.matches)window.scrollTo(0,0);schedule();}));
