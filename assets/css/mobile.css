@@ -1,0 +1,30 @@
+/* MA V092 — responsive layout, iOS/Android safe areas and touch targets. */
+@media(max-width:760px){
+ html{scrollbar-gutter:auto;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ main,footer{width:100%;min-width:0;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+ footer{padding-bottom:max(24px,env(safe-area-inset-bottom))}
+ main img{max-width:100%}
+ main video{max-width:100%}
+ main, main article, main section, main .card{min-width:0;overflow-wrap:anywhere}
+ .hero{max-width:100%;min-width:0}
+ .portfolio-toolbar,.filters,.highlights-controls{flex-wrap:wrap}
+ .filters button,.highlights-arrows button,.highlight-link,.academic-details-open{min-height:44px}
+ dialog{max-width:calc(100% - 24px);max-width:calc(100% - max(12px,env(safe-area-inset-left)) - max(12px,env(safe-area-inset-right)));max-height:calc(100vh - 24px);max-height:calc(100dvh - max(12px,env(safe-area-inset-top)) - max(12px,env(safe-area-inset-bottom)));overscroll-behavior:contain;overflow-wrap:anywhere}
+ dialog .career-close,dialog .contact-close,dialog .viewer-toolbar button,dialog .academic-details-close,dialog .pre-close{min-width:44px;min-height:44px}
+ dialog .viewer-toolbar{flex-wrap:wrap}
+ dialog .social-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .contact-panel .social-row{flex-wrap:wrap}
+}
+@media(max-width:480px){
+ main .grid{grid-template-columns:minmax(0,1fr)}
+ main .hero:not(.hero-profile){grid-template-columns:minmax(0,1fr);padding:20px 16px}
+ .hero.hero-profile{padding:18px 14px}
+ .highlights-track .card{min-width:0}
+ .portfolio-toolbar .filters{max-width:100%}
+ .portfolio-toolbar .filters button{white-space:normal}
+}
+@media(max-width:760px) and (orientation:landscape) and (max-height:440px){
+ dialog.photo-viewer{height:calc(100vh - 24px);height:calc(100dvh - 24px)}
+ dialog.photo-viewer .viewer-content{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+ dialog.photo-viewer .viewer-details{overflow:auto}
+}

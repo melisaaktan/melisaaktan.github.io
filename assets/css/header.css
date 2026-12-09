@@ -14,3 +14,15 @@ header.site-header{box-sizing:border-box;width:100%;max-width:1200px;margin:auto
 @keyframes ma-header-pulse{0%,100%{opacity:1}50%{opacity:.25}}
 @media(max-width:720px){header.site-header{height:auto;min-height:80px;padding:12px 20px;gap:12px;align-items:flex-start;flex-direction:column}.site-header nav{justify-content:flex-start;gap:8px 18px;max-width:100%}.site-header nav a{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.site-header .brand .home-label::after{animation:none}}
+
+/* V092: touch-friendly navigation, without altering desktop layout. */
+.site-header .ma-menu-toggle{display:none}
+@media(max-width:760px){
+ header.site-header{position:relative;flex-direction:row;align-items:center;flex-wrap:wrap;height:auto;min-height:72px;padding:8px max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));gap:8px}
+ .site-header.ma-menu-ready .ma-menu-toggle{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid #d7e5e2;border-radius:10px;background:#fff;color:#183b3c;cursor:pointer;flex:none}
+ .ma-menu-toggle svg{width:24px;height:24px;pointer-events:none}
+ .site-header nav{flex:1 0 100%;flex-direction:column;align-items:stretch;gap:0;max-width:100%}
+ .site-header.ma-menu-ready nav:not(.ma-menu-open){display:none}
+ .site-header nav a{white-space:normal;min-height:48px;display:flex;align-items:center;padding:10px 6px;font-size:15px;border-top:1px solid #edf3f1}
+ .ma-menu-toggle:focus-visible{outline:2px solid #087b73;outline-offset:3px}
+}
