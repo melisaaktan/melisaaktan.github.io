@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Melisa Aktan | Professional Experience</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Melisa Aktan | Professional Experience</title>
 <meta name="description" content="Follow Melisa Aktan’s academic background and future professional medical career. Medical education is currently in progress.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://melisaaktan.github.io/professional-experience.html">
@@ -86,7 +86,23 @@
 <style>.contact-overlay .social-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}@media(max-width:480px){.contact-overlay .social-row{grid-template-columns:repeat(2,minmax(0,1fr))}}.contact-overlay .social-item{min-width:0;overflow-wrap:anywhere}</style><style>.contact-overlay .social-row{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.social-icon img{display:block;object-fit:contain;width:26px;height:26px}.contact-overlay .social-item{min-width:0;overflow-wrap:anywhere}@media(max-width:480px){.contact-overlay .social-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 6px}}</style><link rel="stylesheet" href="assets/css/header.css?v=092"><link rel="stylesheet" href="assets/css/protection.css?v=074"><script src="assets/js/protection.js?v=074" defer></script><link rel="stylesheet" href="assets/css/mobile.css?v=092"><style>/* V104: social navigation buttons retain the original link appearance. */
 button.social-item{display:flex;align-items:center;flex-direction:column;gap:8px;background:transparent;color:#183b3c;border:0;padding:0;margin:0;font-size:12px;font-weight:600;line-height:inherit;text-align:center;text-decoration:none;cursor:pointer}
 button.social-item:focus-visible{outline:2px solid #087b73;outline-offset:4px}
-</style></head><body><header class="site-header" data-ma-header><a class="brand" href="index.html" aria-label="Home"><img src="assets/images/stethoscope.png" width="55" height="55" alt=""><span class="home-label">HOME</span></a><nav aria-label="Main navigation"><a href="professional-experience.html" aria-current="page">Professional Experience</a><a href="academic-portfolio.html">Academic Portfolio</a><a href="contact.html">Contact</a></nav></header><script src="assets/js/header.js?v=092"></script><main><div class="hero soon"><div class="eyebrow">Career development</div><h1>Professional Experience</h1><span class="tag">COMING SOON</span><p>This section will document my professional medical career following the completion of my medical education.</p><p>Currently pursuing medical education at Bogomolets National Medical University.</p><a class="button" href="academic-portfolio.html">Academic Portfolio →</a></div></main><footer>© MA · Medicine &amp; Global Health</footer><script>document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
+</style><style>/* V110: retain ordinary horizontal and vertical panning, disable supported pinch zoom. */html{touch-action:pan-x pan-y}</style>
+<script>
+(() => {
+  // Suppress zoom gestures only; ordinary scrolling and clicking remain available.
+  const stopZoom = event => { if(event.cancelable) event.preventDefault(); };
+  document.addEventListener('wheel', event => {
+    if(event.ctrlKey || event.metaKey) stopZoom(event);
+  }, {passive:false,capture:true});
+  document.addEventListener('keydown', event => {
+    if ((event.ctrlKey || event.metaKey) && !event.altKey &&
+      (['+','=','-','_','0'].includes(event.key) ||
+       ['NumpadAdd','NumpadSubtract','Numpad0'].includes(event.code))) stopZoom(event);
+  }, true);
+  document.addEventListener('gesturestart', stopZoom, {passive:false});
+  document.addEventListener('gesturechange', stopZoom, {passive:false});
+})();
+</script></head><body><header class="site-header" data-ma-header><a class="brand" href="index.html" aria-label="Home"><img src="assets/images/stethoscope.png" width="55" height="55" alt=""><span class="home-label">HOME</span></a><nav aria-label="Main navigation"><a href="professional-experience.html" aria-current="page">Professional Experience</a><a href="academic-portfolio.html">Academic Portfolio</a><a href="contact.html">Contact</a></nav></header><script src="assets/js/header.js?v=092"></script><main><div class="hero soon"><div class="eyebrow">Career development</div><h1>Professional Experience</h1><span class="tag">COMING SOON</span><p>This section will document my professional medical career following the completion of my medical education.</p><p>Currently pursuing medical education at Bogomolets National Medical University.</p><a class="button" href="academic-portfolio.html">Academic Portfolio →</a></div></main><footer>© MA · Medicine &amp; Global Health</footer><script>document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
  const selected=button.dataset.filter;
  document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
  document.querySelectorAll('[data-category]').forEach(card=>card.hidden=selected!=='all'&&card.dataset.category!==selected);
