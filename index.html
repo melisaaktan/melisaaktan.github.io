@@ -134,7 +134,7 @@ main article[data-topic-photos]>button[data-open-photo]>img{display:block;width:
 main article[data-topic-photos]>button[data-open-photo] .gallery-count{position:absolute;right:10px;bottom:10px;display:flex;gap:6px;align-items:center;background:#183b3ce8;color:#fff;padding:5px 9px;border-radius:7px;font:600 12px/1.2 system-ui;z-index:2}
 .gallery-count svg{width:16px;height:16px;flex:none}
 main article[data-topic-photos]:not(.feature)>button[data-open-photo]{border-radius:10px;margin-bottom:16px}
-</style><style>.career-overlay .career-progress,.career-overlay .career-graduated{display:inline-block;margin-top:6px;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:650}.career-overlay .career-progress{background:#dcebf5;color:#245a7d}.career-overlay .career-graduated{background:#d6eee2;color:#176445}</style><meta name="ma-version" content="124"><script src="assets/js/version-check.js?v=048" defer></script><style>.photo-viewer .viewer-image video{display:block;width:100%;height:min(60vh,720px);object-fit:contain;background:#111;border-radius:10px}.photo-viewer .viewer-image [hidden]{display:none!important}</style><style>
+</style><style>.career-overlay .career-progress,.career-overlay .career-graduated{display:inline-block;margin-top:6px;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:650}.career-overlay .career-progress{background:#dcebf5;color:#245a7d}.career-overlay .career-graduated{background:#d6eee2;color:#176445}</style><meta name="ma-version" content="125"><script src="assets/js/version-check.js?v=048" defer></script><style>.photo-viewer .viewer-image video{display:block;width:100%;height:min(60vh,720px);object-fit:contain;background:#111;border-radius:10px}.photo-viewer .viewer-image [hidden]{display:none!important}</style><style>
 .pre-education-heading button{display:flex;align-items:center;gap:12px;background:transparent;color:inherit;padding:0;border:0;border-radius:5px;text-align:left;font:inherit;width:fit-content}
 .pre-education-heading{font-size:23px}
 .pre-education-heading button:hover span:last-child{text-decoration:underline;text-underline-offset:4px;color:var(--green)}
@@ -362,14 +362,8 @@ body.ma-profile-open{overflow:hidden}
 /* V113 — emblem stays visible at every width, without horizontal overflow. */
 .ma-medical-emblem.ma-badge-compact{position:static;width:min(34.5px,100%);height:auto;aspect-ratio:1352/1337;margin:5px 0 0 auto;visibility:visible}
 </style><style id="ma-navigation">
+html{scrollbar-gutter:stable}
 @media (prefers-reduced-motion:no-preference){
- @view-transition {navigation:auto}
- [data-ma-header]{view-transition-name:ma-header}
- #ma-winter{view-transition-name:ma-winter}
- ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation-duration:300ms;animation-timing-function:ease-in-out}
- ::view-transition-group(ma-header),::view-transition-group(ma-winter){animation:none}
- ::view-transition-old(ma-header),::view-transition-old(ma-winter){display:none}
- ::view-transition-new(ma-header),::view-transition-new(ma-winter){animation:none;mix-blend-mode:normal}
  @supports (transition-behavior:allow-discrete){
   dialog:is(.career-overlay,.contact-overlay),dialog:is(.career-overlay,.contact-overlay)::backdrop{
    opacity:0;transition:opacity 300ms ease,display 300ms allow-discrete,overlay 300ms allow-discrete}
@@ -389,7 +383,7 @@ document.addEventListener('click',function(e){
  const page=p=>p.replace(/\/$/,'/index.html');
  if(dest.origin!==location.origin||dest.hash||page(dest.pathname)!==page(location.pathname))return;
  e.preventDefault();
- e.stopPropagation();
+ e.stopPropagation();window.dispatchEvent(new Event("ma-stay"));
  document.querySelector('.ma-menu-toggle[aria-expanded="true"]')?.click();
  if(window.scrollY>0)window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
 },true);
@@ -402,7 +396,7 @@ let frame=0,target=null;const step=()=>t.children[1].offsetLeft-t.children[0].of
 function update(){const i=target===null?current():target;p.disabled=i<=0;n.disabled=i>=max();[...d.children].forEach((b,j)=>b.setAttribute('aria-current',String(i===j)))}
 function stop(){if(frame)cancelAnimationFrame(frame);frame=0;target=null;t.classList.remove('is-animating');update()}
 function go(i){const next=Math.max(0,Math.min(max(),i));if(frame)cancelAnimationFrame(frame);target=next;const start=t.scrollLeft,end=Math.min(limit(),next*step());if(matchMedia('(prefers-reduced-motion: reduce)').matches){t.scrollLeft=end;stop();return}t.classList.add('is-animating');const began=performance.now();function tick(now){const f=Math.min(1,(now-began)/650),e=f<.5?4*f*f*f:1-Math.pow(-2*f+2,3)/2;t.scrollLeft=start+(end-start)*e;if(f<1)frame=requestAnimationFrame(tick);else{t.scrollLeft=end;stop()}}frame=requestAnimationFrame(tick);update()}
-function build(){stop();d.replaceChildren();for(let i=0;i<=max();i++){const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show cards from '+(i+1));b.onclick=()=>go(i);d.append(b)}update()}
+function build(){if(!t.isConnected)return;stop();d.replaceChildren();for(let i=0;i<=max();i++){const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show cards from '+(i+1));b.onclick=()=>go(i);d.append(b)}update()}
 p.onclick=()=>go((target??current())-1);n.onclick=()=>go((target??current())+1);t.addEventListener('scroll',update,{passive:true});t.addEventListener('pointerdown',stop,{passive:true});t.addEventListener('wheel',stop,{passive:true});t.addEventListener('keydown',stop);window.addEventListener('resize',build);build()})();
 
 (() => {
@@ -412,7 +406,7 @@ p.onclick=()=>go((target??current())-1);n.onclick=()=>go((target??current())+1);
   const media=track.querySelector('button[data-open-photo]');
   let frame=0;
   function fit(){
-    frame=0;
+    frame=0;if(!track.isConnected)return;
     const body=document.body;
     body.classList.remove('ma-home-compact');
     body.style.removeProperty('--ma-highlight-height');
@@ -504,4 +498,4 @@ p.onclick=()=>go((target??current())-1);n.onclick=()=>go((target??current())+1);
  dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});
  dialog.addEventListener('close',()=>{document.body.classList.remove('ma-profile-open');opener.focus();});
 })();
-</script><script src="assets/js/new-year.js?v=124"></script></body></html>
+</script><script src="assets/js/new-year.js?v=125"></script><script src="assets/js/navigation.js?v=125"></script></body></html>

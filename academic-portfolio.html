@@ -120,7 +120,7 @@ main article[data-topic-photos]>button[data-open-photo]>img{display:block;width:
 main article[data-topic-photos]>button[data-open-photo] .gallery-count{position:absolute;right:10px;bottom:10px;display:flex;gap:6px;align-items:center;background:#183b3ce8;color:#fff;padding:5px 9px;border-radius:7px;font:600 12px/1.2 system-ui;z-index:2}
 .gallery-count svg{width:16px;height:16px;flex:none}
 main article[data-topic-photos]:not(.feature)>button[data-open-photo]{border-radius:10px;margin-bottom:16px}
-</style><style>.career-overlay .career-progress,.career-overlay .career-graduated{display:inline-block;margin-top:6px;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:650}.career-overlay .career-progress{background:#dcebf5;color:#245a7d}.career-overlay .career-graduated{background:#d6eee2;color:#176445}</style><meta name="ma-version" content="124"><script src="assets/js/version-check.js?v=048" defer></script><style>.photo-viewer .viewer-image video{display:block;width:100%;height:min(60vh,720px);object-fit:contain;background:#111;border-radius:10px}.photo-viewer .viewer-image [hidden]{display:none!important}</style>
+</style><style>.career-overlay .career-progress,.career-overlay .career-graduated{display:inline-block;margin-top:6px;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:650}.career-overlay .career-progress{background:#dcebf5;color:#245a7d}.career-overlay .career-graduated{background:#d6eee2;color:#176445}</style><meta name="ma-version" content="125"><script src="assets/js/version-check.js?v=048" defer></script><style>.photo-viewer .viewer-image video{display:block;width:100%;height:min(60vh,720px);object-fit:contain;background:#111;border-radius:10px}.photo-viewer .viewer-image [hidden]{display:none!important}</style>
 <link rel="stylesheet" href="assets/css/overlay-standard.css?v=073">
 <style>
 .portfolio-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
@@ -311,14 +311,8 @@ button.social-item:focus-visible{outline:2px solid #087b73;outline-offset:4px}
   document.addEventListener('gesturechange', stopZoom, {passive:false});
 })();
 </script><style id="ma-navigation">
+html{scrollbar-gutter:stable}
 @media (prefers-reduced-motion:no-preference){
- @view-transition {navigation:auto}
- [data-ma-header]{view-transition-name:ma-header}
- #ma-winter{view-transition-name:ma-winter}
- ::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation-duration:300ms;animation-timing-function:ease-in-out}
- ::view-transition-group(ma-header),::view-transition-group(ma-winter){animation:none}
- ::view-transition-old(ma-header),::view-transition-old(ma-winter){display:none}
- ::view-transition-new(ma-header),::view-transition-new(ma-winter){animation:none;mix-blend-mode:normal}
  @supports (transition-behavior:allow-discrete){
   dialog:is(.career-overlay,.contact-overlay),dialog:is(.career-overlay,.contact-overlay)::backdrop{
    opacity:0;transition:opacity 300ms ease,display 300ms allow-discrete,overlay 300ms allow-discrete}
@@ -338,7 +332,7 @@ document.addEventListener('click',function(e){
  const page=p=>p.replace(/\/$/,'/index.html');
  if(dest.origin!==location.origin||dest.hash||page(dest.pathname)!==page(location.pathname))return;
  e.preventDefault();
- e.stopPropagation();
+ e.stopPropagation();window.dispatchEvent(new Event("ma-stay"));
  document.querySelector('.ma-menu-toggle[aria-expanded="true"]')?.click();
  if(window.scrollY>0)window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
 },true);
@@ -359,6 +353,7 @@ document.addEventListener('click',function(e){
  const desktop=matchMedia('(min-width:980px)');
  let frame=0;
  function fit(){
+   if(!main.isConnected)return;
    const selected=document.querySelector('[data-filter][aria-pressed="true"]');
    const active=desktop.matches&&selected&&selected.dataset.filter!=='all';
    main.classList.toggle('ma-fixed-category',!!active);
@@ -400,4 +395,4 @@ document.addEventListener('click',function(e){
    });
  });
 })();
-</script><script src="assets/js/new-year.js?v=124"></script></body></html>
+</script><script src="assets/js/new-year.js?v=125"></script><script src="assets/js/navigation.js?v=125"></script></body></html>
