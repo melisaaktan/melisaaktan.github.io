@@ -1,4 +1,4 @@
-/* MA v123. Decorative layer, measured against the existing layout. */
+/* MA v124. Decorative layer, measured against the existing layout. */
 (()=>{
  const base=new URL('../images/new-year.png',document.currentScript.src).href;
  let stop=null,timer;
@@ -357,8 +357,29 @@ function render(){
   }
   frame=requestAnimationFrame(loop)
  }
- reset();deco.src=base;frame=requestAnimationFrame(loop);
- return ()=>{closed=true;cancelAnimationFrame(frame);cancelAnimationFrame(layoutFrame);ro.disconnect();window.removeEventListener('resize',requestLayout);window.removeEventListener('scroll',requestLayout);layer.remove()}
+ const clockKey='ma-winter-124';
+ function remember(){
+  try{sessionStorage.setItem(clockKey,JSON.stringify([Date.now(),life,t]))}catch{}
+ }
+ function resume(){
+  try{
+   const data=JSON.parse(sessionStorage.getItem(clockKey));
+   if(!Array.isArray(data)||data.length!==3||!data.every(Number.isFinite))return;
+   const [stamp,elapsed,elapsedDecor]=data,delta=(Date.now()-stamp)/1000;
+   if(delta<0||delta>30||elapsed<0)return;
+   const target=elapsed+delta;
+   reset();t=elapsedDecor+delta;prev=0;
+   life=Math.max(0,target-6);cycle=Math.floor(life/45);
+   while(target-life>0.00001)move(Math.min(.016,target-life));
+   if(enabled[2])walk();
+  }catch{}
+ }
+ function restore(e){if(e.persisted)resume()}
+ window.addEventListener('pagehide',remember);
+ window.addEventListener('pageshow',restore);
+ reset();resume();deco.src=base;frame=requestAnimationFrame(loop);
+
+ return ()=>{closed=true;window.removeEventListener("pagehide",remember);window.removeEventListener("pageshow",restore);cancelAnimationFrame(frame);cancelAnimationFrame(layoutFrame);ro.disconnect();window.removeEventListener('resize',requestLayout);window.removeEventListener('scroll',requestLayout);layer.remove()}
  }
  document.addEventListener('visibilitychange',sync);window.addEventListener('pageshow',sync);sync()
 })();
