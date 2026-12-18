@@ -1,4 +1,4 @@
-/* MA v122. Decorative layer, measured against the existing layout. */
+/* MA v123. Decorative layer, measured against the existing layout. */
 (()=>{
  const base=new URL('../images/new-year.png',document.currentScript.src).href;
  let stop=null,timer;
@@ -108,60 +108,89 @@ function badge(){
  c.save();c.beginPath();c.arc(0,0,41,0,PI*2);c.clip();let x=(t*45)%207-108;c.fillStyle=grad(x-15,0,x+18,12,'#ffffff00','#ffffff58','#ffffff00');c.fillRect(-44,-44,88,88);c.restore();
  for(let i=0;i<3;i++){let a=i*2.2-1.05;star(42*cos(a),42*sin(a),4+3*sin(t*3+i*2),4,'#fffde1',.23)}
 }
-const tracks=[], sizes=[.63,.72,.67];
+const tracks=[], sizes=[.72,.72,.91];
 let life=0;
 const clamp=(v,l,h)=>Math.min(h,Math.max(l,v));
 function smooth(x){x=clamp(x,0,1);return x*x*(3-2*x)}
 function pulse(x,l,r,f=.38){return smooth((x-l)/f)*smooth((r-x)/f)}
-// Each route alternates travel, rest and a four-paw turn.
-function pose(i,clockTime){
- const sz=sizes[i], rabbit=i===0;
- let from=[245,57,537][i], sign=i===2?-1:1;
- let distance=[102,129,124][i], duration=[2.13,2.92,3.32][i];
- const turn=[.73,.95,1.08][i], rest=[2.43,2.8,4.25][i];
- let half=duration+rest+turn, clock=clockTime, steps=rabbit?3:5;
- // Enter and exit beyond the snowbank, leaving a clear path for the dog.
- const end=(i===1?2:4)*half-turn;
- if(clock<0 || clock>=end){
-   const entering=clock<0;
-   const edge=i===2?650:-56;
-   distance=Math.abs(from-edge);
-   steps=Math.round(distance/(rabbit?34:25));
-   duration=steps*(rabbit?.49:.38);
-   if(entering){clock+=duration;from=edge}
-   else {clock-=end;sign*=-1}
-   if(clock<0||clock>=duration)return null;
-   half=duration+1;
+function route(i,t){
+let start=[245,57,537][i],step=[102,121,-118][i],len=[2.25,2.91,1.58][i],rest=[3.35,3.8,4.9][i],turn=.85,period=len+rest+turn;
+let enter=[3,1.1,1.3][i],edge=i===2?635:-49,end=4*period-turn;
+if(t< -enter||t>end+enter)return;
+let j=Math.min(3,Math.max(0,Math.floor(t/period))),back=j%2,s=t-j*period,r=s-len,u=smooth((r-rest)/turn),dir=Math.sign(step)*(back?-1:1),v=clamp(s/len,0,1),x=start+step*(back?1-smooth(v):smooth(v));
+if(t<0||t>end){v=t<0?1+t/enter:(t-end)/enter;x=start+(edge-start)*(t<0?(1-v)**1.45:v**1.45);u=0}
+let run=Math.min(1,6*v,6*(1-v)),phase=2*PI*(j*6+6*smooth(v));
+if(t<0||t>end){phase=2*PI*(x-start)*dir/20;run=t<0?1-v**4:1-(1-v)**4}
+return {i,x,dir,run,phase,back,rest,u,r,age:i?3.2:1,stride:29,flight:0,tuck:0}
+}
+// White dwarf hamster: independently posed torso, head, ears and paws.
+function hamster(p){
+ const {x,dir,u,run,r}=p,t=life,step=x*.57;
+ const rise=pulse(r,1,4.65,.49),wash=pulse(r,2.6,4.33,.37),sniff=pulse(r,.02,1.35,.22);
+ const d=dir*cos(PI*u),h=dir*cos(PI*smooth(u*1.5))*(1-rise)+rise*cos((r-1.35)*3.4)*(1-wash)*.54;
+ const bob=.38*sin(4*t)+.85*run*sin(2*step),w=1-.26*rise-.14*(1-d*d);
+ const pink='#cf8f87',peach='#ffd5c7',shade='#887e7c';
+ c.save();c.translate(x,64);c.scale(.91,.91);c.lineCap='round';
+ oval(0,0,21*w,2.5,'#38527136');
+ function toes(xx,yy,size){
+  oval(xx,yy,3.4*size,1.68*size,pink);
+  for(let j=-1;j<=1;j++)oval(xx+j*1.65*size,yy-.34,.78*size,1.32*size,peach,-j*.26)
  }
- const n=Math.floor(clock/half), back=n%2, dir=back?-sign:sign;
- const s=clock%half, r=s-duration, u=clamp((r-rest)/turn,0,1);
- let progress,flight=0,tuck=0,run=0,phase=0;
- if(rabbit){
-  const q=Math.min(steps,s/duration*steps),j=Math.floor(q),k=q-j;
-  const air=clamp((k-.19)/.58,0,1);
-  progress=(j+smooth(air))/steps;
-  flight=4*air*(1-air);
-  tuck=pulse(k,0,.29,.13)+pulse(k,.68,1,.15);
-  phase=2*PI*k;run=flight;
- }else{
-  const v=Math.min(1,s/duration), e=.16;
-  progress=(v<e?v*v/(2*e):v>1-e?1-e-(1-v)**2/(2*e):v-e/2)/(1-e);
-  run=Math.min(1,v/e,(1-v)/e);
-  phase=2*PI*progress*steps;
+ for(let k of [-1,1]){
+  const q=step+k*PI/2;
+  toes(-12*d+5*k+run*3*cos(q),-1.7-run*2.6*Math.max(0,sin(q)),1);
+  if(rise<.9)toes(10*d+4*k-run*3*cos(q),-1.7-13*rise-run*2.6*Math.max(0,-sin(q)),1-rise)
  }
- const x=from+sign*distance*(back?1-progress:progress);
- return {i,x,dir,u,r,rest,back,flight,tuck,run,phase,age:[1,3.2,6.4][i],offset:0,dye:['#9c3334','#226252','#405579'][i],stride:distance/steps/sz}
+ c.save();c.translate(-3*d,-2+bob);c.scale(w,1+.26*rise);
+ let white=grad(0,-31,0,0,'#c7c2c2','#f5f2f1','#fffefd','#f8f6f5','#bcb5b5');
+ let body='M-20 -9 C-21 -21 -12 -32 0 -32 C12 -32 21 -21 20 -9 C19 -1 11 0 0 0 C-11 0 -19 -2 -20 -9Z';
+ form(body,white,shade,.76);
+ seed=711;
+ for(let i=0;i<68;i++){
+  let a=PI*rnd(),xx=20*cos(a),yy=-10-21.7*sin(a);
+  line(xx*.94,yy+1,xx*1.015,yy-.38+rnd(),i%3?'#ffffff88':'#9b939358',.42)
+ }
+ c.restore();
+ c.translate(11*d*(1-rise),-14-18*rise+bob+sniff*(2.3+.6*sin(t*14))+1.2*wash);
+ c.rotate(h*(.16+.05*sin(t*5)+.09*sniff));
+ for(let k of [-1,1]){
+  let tw=Math.max(0,cos(t*3.7+k))**14*sin(t*33);
+  let ex=k*8.8-3*h,ey=-9.5+tw;
+  oval(ex,ey,4.2,5,shade,k*.4);oval(ex,ey,3.6,4.5,'#f9f7f5',k*.4);
+  oval(ex,ey+.2,2.7,3.1,grad(ex,ey-2,ex,ey+3,'#865b53','#eab2a4','#fff1e4'),k*.4)
+ }
+ let nx=h*11,ny=7.2+.7*sniff*sin(31*t);
+ if(h<0)c.scale(-1,1);
+ let face='M-13 -2 C-13 -17 10 -19 13 -4 Q'+(14+Math.abs(nx)*.25)+' 8 '+Math.abs(nx)+' 10 Q-14 12 -13 -2Z';
+ form(face,grad(0,-13,0,11,'#dedbd9','#fcfaf9','#fffdfc','#ebe6e4'),null);
+ if(h<0)c.scale(-1,1);
+ for(let j=-4;j<=4;j++)line(j+h*4,-12+Math.abs(j)*.45,nx*.77+j*.35,2,'#aaa29e40',.68);
+ const blink=1-.94*Math.max(0,cos(t*2.9+.6*sin(t*2)))**90;
+ for(let k of [-1,1]){
+  let ex=6.6*k+5*h,v=clamp(1-k*h*.87,0,1);
+  oval(ex,.1,3.9*v,3.95*blink,'#b9aaa4');oval(ex,0,3.32*v,3.6*blink,'#17161b');
+  oval(ex-.85,-1.38*blink,1.05*v,.92*blink,'#fff');oval(ex+.97,1.45*blink,.53*v,.4*blink,'#939daf');
+  for(let j=-1;j<=1;j++)line(nx-k*1.5,ny-1+j*.7,nx+k*11,ny-1+j*3.2+sin(t*33+j)*sniff,'#716660bb',.49);
+ }
+ oval(nx,ny,2.3,1.57,'#c67f7c');oval(nx,ny-.45,1.75,.88,'#ffbdb7');
+ if(rise>0)for(let k of [-1,1]){
+  let ax=k*(5-wash)+nx*.4,ay=14-10*wash+wash*4*sin(14*t+k*.6);
+  line(k*8,18,ax,ay,'#c6bcba',5*rise);line(k*8,18,ax,ay,'#fffdfa',4.2*rise);
+  toes(ax,ay,.84*rise)
+ }
+ c.restore()
 }
 function drawPet(p){
+ if(p.i===2)return hamster(p);
  const {i:type,dir,u,run,phase:a,r,rest,flight,tuck}=p;
- const cat=type===1,sq=type===2,bunny=!cat&&!sq,t=life+p.age,arc=sin(PI*u)**2;
+ const cat=true,sq=false,bunny=false,t=life+p.age,arc=sin(PI*u)**2;
  const yaw=(start,end)=>dir*cos(PI*smooth((u-start)/(end-start)));
  const ch=yaw(.06,.87),hip=yaw(.17,.96),tail=yaw(.23,1);
  const look=pulse(r,.02,rest,.54),stretch=cat&&!p.back?look:0;
  const sit=sq&&p.back?look:0,sniff=sq&&!p.back?look:0;
  const lick=sit*pulse(r,.72,3.55,.52);
  const h=yaw(0,.75)*(1-(cat&&p.back?.76:bunny?.24:0)*look);
- const front=1-h*h,hop=flight*12,grey=cat?'#222329':sq?'#a9a6a0':'#faf9f4',sz=sizes[type];
+ const front=1-h*h,hop=flight*12,grey=type?'#222329':'#edaa50',sz=.72;
  const bob=.42*sin(2.8*t)+run*.95*sin(2*a)+2.4*tuck+(bunny?4:0);
  const sink=7*sit, dip=6*stretch+3*sniff;
  seed=42;c.save();c.translate(p.x,64);c.scale(sz,sz);c.lineCap='round';c.lineJoin='round';
@@ -169,14 +198,13 @@ function drawPet(p){
  c.translate(0,-hop);
  let rear=-16*hip,shoulder=14*ch;
  c.save();c.translate(rear,-21+bob+sink);
- if(cat){let xt=-34*tail+4*sin(1.7*t)*tail,xc=-24*tail-9*dir*arc;
- let path='M0 0 Q'+xc+' 0 '+xc+' -17 T'+xt+' -32';form(path,null,ink,7);form(path,null,grey,5)}
- else if(sq){
- let x=(-30+3*sin(1.8*t))*tail-6*dir*arc,b=-12*tail;
- let d='M0 0 C'+x+' -5 '+x+' -38 '+b+' -40';
- form(d,null,ink,16);form(d,null,grey,14);
- for(let j=-5;j<=5;j+=2){c.save();c.translate(j,.6*sin(4*t));form(d,null,'#49464655',.6);c.restore()}}
- else{oval(-7*hip,-4,7,7,ink);oval(-7*hip,-4,6,6,'white')}c.restore();
+ let x=0,y=0;
+ const beat=t*(type?2.15:1.74)+.45*sin(t*1.35),sway=sin(beat)*.46+.21*sin(beat*.57);
+ for(let j=1;j<=18;j++){
+ let f=j/18,ang=.48+1.51*f+sway*sin(f*2.1)+.36*f*sin(beat*1.56-4*f)+.22*run*sin(a-3*f)+.33*f*f*sin(beat*3.3);
+ let X=x-2.48*cos(ang)*tail-arc*dir*.46,Y=y-2.48*sin(ang);
+ line(x,y,X,Y,ink,7.3-2*f);line(x,y,X,Y,!type&&j%5<2?'#c87b33':grey,6-2*f);x=X;y=Y}
+ c.restore();
  function leg(f,side){
  const root=f?shoulder:rear;
  const q=(a/(2*PI)+(f?.21:0)+(side<0?.5:0))%1;
@@ -197,7 +225,7 @@ function drawPet(p){
  const x=root+side*5*spread,knee=(foot+x)/2+(f?-4:7)*axis;
  const start=-20+bob+(f?dip:sink);
  if(!f&&(bunny||sit>.01))oval(x,-13+bob*.5+sink*.42,bunny?9:5+4*sit,9,grey);
- let path='M'+x+' '+start+' Q'+knee+' -12 '+foot+' '+y+' h'+(5*dir*cos(rot));form(path,null,ink,7);form(path,null,side<0?(cat?'#424147':'#aaa9a6'):grey,5.3);oval(foot+2*dir*cos(rot),y,3.8,2.6,cat?'#fffef8':grey);if(cat)line(foot,y-4,foot,y,'#fffef8',4.8)
+ let path='M'+x+' '+start+' Q'+knee+' -12 '+foot+' '+y+' h'+(5*dir*cos(rot));form(path,null,ink,7);form(path,null,side<0?(type?'#424147':'#bb7639'):grey,5.3);oval(foot+2*dir*cos(rot),y,3.8,2.6,cat?'#fffef8':grey);if(cat)line(foot,y-4,foot,y,'#fffef8',4.8)
  }
  leg(false,-1);leg(true,-1);
  c.save();c.translate((rear+shoulder)/2,bob+(sink+dip)*.5);c.rotate((dip-sink)*dir/31);let w=15+8*Math.abs((ch+hip)/2);
@@ -221,7 +249,6 @@ function drawPet(p){
  for(let i=-1;i<=1;i++)line(8*h+side*4,5+i,6*h+side*17,6+4*i,cat?'#8c8b86':ink,.48)}
  oval(16*h,3+(bunny?.8*sin(t*19):0),2.25,1.6,ink);form('M'+(12*h-3)+' 7 q3 3 6 0',null,ink,.8);c.restore()
 }
-
 let animals=[],powder=[],pup=null,gate=0,cycle=0;
 const range=(a,b)=>a+Math.random()*(b-a);
 function reset(){life=0;cycle=0;pup=null;tracks.length=powder.length=0;animals=[]}
@@ -229,7 +256,7 @@ function move(dt){
  life+=dt;
  const local=life-cycle*45;
  if(local>=45)cycle++;
- const offset=cycle?[ -4.45,-7.6,-2.1 ]:[.36,0,2.1];
+ const offset=[-3.3,-6,-1.6];
  const clock=life-cycle*45;
  if(!pup&&clock>=(cycle?38:34)&&clock<(cycle?39:35))pup={x:-58,a:0,step:0,start:life,speed:150};
  visit(dt);
@@ -237,10 +264,11 @@ function move(dt){
  powder=powder.filter(z=>(z.age+=dt)<.34);
  const next=[];
  for(const i of [1,0,2]){
-   const p=pose(i,clock+offset[i]);if(!p)continue;
+   const p=route(i,clock+offset[i]);if(!p)continue;
    const last=animals.find(q=>q.i===i);
-   if(last&&((i===0&&last.flight>0&&!p.flight)||(i&&p.run>.15&&Math.floor(last.phase/PI)!==Math.floor(p.phase/PI)))){
-     for(const k of (i?[sin(p.phase+.1)>0?1:-1]:[-1,1]))tracks.push({x:p.x-11*p.dir,y:64+k*2.25,type:i,dir:p.dir,time:life});
+   if(last && p.run>.12 && Math.floor(last.x/(i===2?6:11))!==Math.floor(p.x/(i===2?6:11))){
+     const side=Math.floor(p.x/(i===2?6:11))%2?1:-1;
+     tracks.push({x:p.x-10*p.dir,y:64+side*(i===2?1.4:2.3),type:i===2?0:1,dir:p.dir,time:life});
    }
    next.push(p)
  }
