@@ -34,10 +34,10 @@
  function load(id){
   if(pages.has(id))return Promise.resolve(pages.get(id));
   if(!requests.has(id))requests.set(id,(async()=>{
-   const res=await fetch(new URL(id+'?v=125',root),{mode:'same-origin'});
+   const res=await fetch(new URL(id+'?v=126',root),{mode:'same-origin'});
    if(!res.ok||res.redirected)throw Error('Page unavailable');
    const doc=new DOMParser().parseFromString(await res.text(),'text/html');
-   if(!doc.querySelector('main')||doc.querySelector('meta[name=ma-version]')?.content!=='125')throw Error('Release mismatch');
+   if(!doc.querySelector('main')||doc.querySelector('meta[name=ma-version]')?.content!=='126')throw Error('Release mismatch');
    const page=read(doc,false);
    pages.set(id,page);return page;
   })().finally(()=>requests.delete(id)));
