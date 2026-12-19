@@ -20,8 +20,9 @@
  if(!header||!/^https?:$/.test(location.protocol))return;
  const root=new URL('./',location.href);
  const name=u=>u.pathname.slice(root.pathname.length)||'index.html';
- const files=new Set(['index.html','academic-portfolio.html','professional-experience.html','contact.html']);
- const key=u=>u.origin===root.origin&&u.pathname.startsWith(root.pathname)&&files.has(name(u))?name(u):null;
+ // Same-directory HTML pages using this release share the navigation shell.
+ const release=document.querySelector('meta[name="ma-version"]').content;
+ const key=u=>u.origin===root.origin&&u.pathname.startsWith(root.pathname)&&/^[a-z0-9_-]+[.]html$/i.test(name(u))?name(u):null;
  let current=key(location),serial=0,viewerReady=Promise.resolve();
  if(!current)return;
  const pages=new Map(),requests=new Map();
@@ -29,16 +30,22 @@
  const metadata='meta[name="description"],meta[property^="og:"],meta[name^="twitter:"],link[rel="canonical"],script[type="application/ld+json"]';
  const sheets='style:not(#ma-navigation),link[rel="stylesheet"]';
  const anchor=document.getElementById('ma-navigation');
- // Keep shared stylesheets connected so the header never loses its layout.
- const shared=new Map([...document.head.querySelectorAll('link[rel="stylesheet"]')].map(l=>[l.href,l]));
+ // Reuse live links. Match the exact stylesheet order of a direct load.
  function applyStyles(page){
-  let before=anchor;
-  for(const el of [...page.css].reverse()){
-   if(el.tagName==='LINK'){
-    if(!shared.has(el.href)){before.before(el);shared.set(el.href,el)}
-    before=shared.get(el.href);
-   }else before.before(el);
+  const links=[...document.head.querySelectorAll('link[rel="stylesheet"]')];
+  const ordered=page.css.map(el=>{
+   if(el.tagName!=='LINK')return el;
+   const i=links.findIndex(l=>l.href===el.href&&l.media===el.media);
+   return i<0?el:links.splice(i,1)[0];
+  });
+  links.forEach(link=>link.remove());
+  let cursor=anchor;
+  for(let i=ordered.length-1;i>=0;i--){
+   const node=ordered[i];
+   if(node.nextElementSibling!==cursor||node.parentNode!==document.head)cursor.before(node);
+   cursor=node;
   }
+  page.css=ordered;
  }
  const read=(doc,ready)=>({
    title:doc.title,nodes:[...doc.querySelectorAll(elements)],meta:[...doc.head.querySelectorAll(metadata)],
@@ -50,10 +57,10 @@
  function load(id){
   if(pages.has(id))return Promise.resolve(pages.get(id));
   if(!requests.has(id))requests.set(id,(async()=>{
-   const res=await fetch(new URL(id+'?v=127',root),{mode:'same-origin'});
+   const res=await fetch(new URL(id+'?v='+release,root),{mode:'same-origin'});
    if(!res.ok||res.redirected)throw Error('Page unavailable');
    const doc=new DOMParser().parseFromString(await res.text(),'text/html');
-   if(!doc.querySelector('main')||doc.querySelector('meta[name=ma-version]')?.content!=='127')throw Error('Release mismatch');
+   if(!doc.querySelector('body>main')||!doc.querySelector('body>footer')||!doc.getElementById('ma-navigation')||doc.querySelector('meta[name=ma-version]')?.content!==release)throw Error('Release mismatch');
    const page=read(doc,false);
    pages.set(id,page);return page;
   })().finally(()=>requests.delete(id)));
@@ -82,15 +89,21 @@
   document.body.classList.remove('ma-home-compact');
   document.body.style.removeProperty('--ma-highlight-height');
   current=id;document.title=page.title;
-  applyStyles(page);anchor.before(...page.meta);
+  anchor.after(...page.meta);applyStyles(page);
   header.after(...page.nodes);
   for(const a of header.querySelectorAll('a[href]')){
    if(key(new URL(a.href))===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   }
   window.scrollTo({top:0,behavior:'instant'});
   initialize(page);
-  window.dispatchEvent(new Event('resize'));
   window.dispatchEvent(new Event('ma-content'));
+  // Use the page's existing measurement routines after mounting and after late resources.
+  const reflow=()=>{if(current===id)window.dispatchEvent(new Event('resize'))};
+  reflow();
+  if(document.fonts?.status==='loading')document.fonts.ready.then(reflow);
+  for(const link of page.css){
+   if(link.tagName==='LINK'&&!link.sheet)link.addEventListener('load',reflow,{once:true});
+  }
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
    for(const n of document.querySelectorAll('body>main,body>footer'))n.animate?.([{opacity:0},{opacity:1}],{duration:300,easing:'ease-out'});
   }
@@ -104,7 +117,7 @@
    if(push)history.pushState({ma:id},'',url.href);
    swap(id,page);
   }catch(err){
-   if(ticket===serial)location.replace(url.href);
+   if(ticket===serial){if(push&&location.href!==url.href)location.assign(url.href);else location.replace(url.href)}
   }
  }
  document.addEventListener('click',e=>{
@@ -112,7 +125,7 @@
   const a=e.target.closest('a[href]');
   if(!a||a.target||a.hasAttribute('download'))return;
   const url=new URL(a.href),id=key(url);
-  if(!id||url.hash)return;
+  if(!id||url.hash||[...url.searchParams.keys()].some(k=>k!=='v'))return;
   if(id===current){serial++;return}
   if(e.defaultPrevented||a.getAttribute('aria-haspopup')==='dialog')return;
   e.preventDefault();go(url,true);
