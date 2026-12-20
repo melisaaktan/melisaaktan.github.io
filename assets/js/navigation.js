@@ -91,8 +91,8 @@
   current=id;document.title=page.title;
   anchor.after(...page.meta);applyStyles(page);
   header.after(...page.nodes);
-  for(const a of header.querySelectorAll('a[href]')){
-   if(key(new URL(a.href))===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  for(const a of header.querySelectorAll('a[data-route]')){
+   if(key(new URL(a.dataset.route || a.href,document.baseURI))===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   }
   window.scrollTo({top:0,behavior:'instant'});
   initialize(page);
@@ -122,9 +122,9 @@
  }
  document.addEventListener('click',e=>{
   if(e.button!==0||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return;
-  const a=e.target.closest('a[href]');
+  const a=e.target.closest('a[href], [data-ma-header] a[data-route]');
   if(!a||a.target||a.hasAttribute('download'))return;
-  const url=new URL(a.href),id=key(url);
+  const url=new URL(a.dataset.route || a.href,document.baseURI),id=key(url);
   if(!id||url.hash||[...url.searchParams.keys()].some(k=>k!=='v'))return;
   if(id===current){serial++;return}
   if(e.defaultPrevented||a.getAttribute('aria-haspopup')==='dialog')return;

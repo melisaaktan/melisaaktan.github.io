@@ -7,14 +7,14 @@
   const pages = new Set(['index.html','academic-portfolio.html','professional-experience.html','contact.html']);
   function updateLinks() {
     if (latest <= local) return;
-    for (const a of document.querySelectorAll('a[href]')) {
-      const u = new URL(a.href, document.baseURI);
+    for (const a of document.querySelectorAll('a[href], [data-ma-header] a[data-route]')) {
+      const u = new URL(a.dataset.route || a.href, document.baseURI);
       if (u.origin !== location.origin || !pages.has(u.pathname.split('/').pop())) continue;
       // Preserve overlay triggers, which use exact href selectors at initialization.
       if (a.getAttribute('aria-haspopup') === 'dialog' || /(?:professional-experience|contact)\.html$/.test(u.pathname)) continue;
       u.searchParams.set('v', String(latest));
       u.searchParams.delete('_refresh');
-      a.href = u.href;
+      if (a.dataset.route) a.dataset.route = u.href; else a.href = u.href;
     }
   }
   async function check() {
