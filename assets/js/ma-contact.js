@@ -74,8 +74,6 @@ form{position:static}
 .c .read input[type=checkbox]{appearance:auto;flex:none;width:16px;height:16px;accent-color:#124e50;cursor:pointer;margin:0;padding:0}
 .read label{cursor:pointer}.read button{background:none;border:0;color:#07675e;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:2px;cursor:pointer;padding:0}
 .c .send:disabled{color:#425f5b;background:#deebe8;cursor:not-allowed}
-dialog{width:min(360px,90vw);color:#124e50;border:0;border-radius:16px;padding:22px;line-height:1.5}
-dialog::backdrop{background:#113b3b80}dialog button{background:#124e50;color:white;padding:9px 20px;border:none;border-radius:8px;cursor:pointer}
 article.c{width:100%}
 .c .read input:focus-visible{outline:2px solid #087b73;outline-offset:2px}
 .c section.busy .send:disabled,.c section.saved .send:disabled{color:white;background:#124e50}
@@ -86,20 +84,15 @@ article.c{width:100%}
 .c header{height:62px}.c .social{height:51px}.c form{gap:8px}
 .c input:not([hidden]):not([type=checkbox]){height:32px}
 .c textarea{height:46px}
-.c .read{font:11px/13px Arial,sans-serif}
+.c .read{font:10px/13px Arial,sans-serif}
+.c .read span[lang=uk]{font-size:9px}
 .c .read input[type=checkbox]{appearance:none;border:1.5px solid #13766f;border-radius:4px;display:grid;place-content:center;background:white}
 .c .read input[type=checkbox]:disabled{background:#e0e8e6;border-color:#bdcdca;cursor:not-allowed}
 .c .read input[type=checkbox]:checked{background:#126760}
 .c .read input[type=checkbox]:checked:after{content:"";width:8px;height:4px;transform:translateY(-1px) rotate(-45deg);border:solid white;border-width:0 0 2px 2px}
-.c .read input:disabled+div label{cursor:default}
-.read label{display:block}.read#second label{display:inline}
-#second{min-height:41px}
 .c .send{height:40px}.c .send:disabled{background:#deebe8;color:#425f5b}
-.c .read .notice{font:600 11px/13px Arial,sans-serif}
-.c .read span[lang=uk] .notice{display:block;text-align:left}
-.c .read span[lang=uk] .notice:after{content:"."}
 
-:host,.c .read,.c .read .notice,.c .send,dialog button,output{font-family:MAInter,Arial,sans-serif}
+:host,.c .read,.c .send,output{font-family:MAInter,Arial,sans-serif}
 .c .social{display:grid;grid-template-columns:82px 105px max-content;justify-content:start;align-items:center;gap:0;height:51px}
 .c .social a:first-child i{margin-left:-1px}
 .c .social a+a{padding-left:12px}
@@ -108,13 +101,11 @@ article.c{width:100%}
 .c .social a i,.c .social a svg{width:15px;height:15px;color:#125c58}
 .c .social a:hover,.c .social a:focus-visible{background:transparent;color:#04665f;text-decoration:underline;text-underline-offset:4px}
 .c .social a:focus-visible{outline:2px solid #087b73;outline-offset:-3px}
-.c input:not([type=checkbox]),.c textarea{font:400 15px/18px MAInter,Arial,sans-serif;color:#183b3c}
+.c input:not([type=checkbox]),.c textarea{font:400 15px/18px MAInter,Arial,sans-serif;color:#00594F}
 .c .message{display:grid;grid-template-rows:72px 12px;border-bottom:1px solid #ccddda}
-.c .message textarea{height:72px;overflow-y:auto;display:block;padding:0;border:0;resize:none}
+.c .message textarea{height:72px;overflow-y:auto;overflow-x:hidden;white-space:pre-wrap;overflow-wrap:anywhere;touch-action:pan-y;display:block;padding:0;border:0;resize:none}
 .c .message:focus-within{border-color:#087b73}
 #counter{justify-self:end;font:400 10px/12px MAInter,Arial,sans-serif;color:#596e6c;font-variant-numeric:tabular-nums}
-#counter[data-level="warn"]{color:#a14b00}
-#counter[data-level="limit"]{color:#ae2727}
 @media(max-width:410px){
  .c .social{margin-inline:15px;grid-template-columns:77px 97px max-content}
  .c .social a{font-size:11px;gap:4px}
@@ -126,16 +117,15 @@ article.c{width:100%}
 }
 @media(max-width:355px){.c .social a{font-size:10px;gap:3px}.c .social a i,.c .social a svg{width:13px;height:13px}}
 @media(forced-colors:active){.c .read input[type=checkbox]{appearance:auto}}
-</style><article class="c"><section><header aria-hidden="true"><div class="symbols"><span class="med steth"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6H9C6 6 5 8 5.6 12L7 19a10 10 0 0 0 20 0l1.4-7Q29 6 25 6h-3M12 4v4m10-4v4M17 29v2.5a10.5 10.5 0 0 0 21 0v-6"/><circle cx="38" cy="20" r="5.5"/><circle cx="38" cy="20" r="1.5" fill="currentColor" stroke="none"/></svg></span><span class="med plus"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"><path d="M18 6h12v12h12v12H30v12H18V30H6V18h12Z"/></svg></span><span class="med heart"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"><path d="M24 41 7.7 25C-3 14 11 0 21 9l3 3 3-3c10-9 24 5 13.3 16Z"/><path d="M11 23h7l3-6 5 13 3-7h7"/></svg></span></div><div class="monitor"><svg class="wave w1" viewBox="0 0 110 50" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path opacity=".32" d="M0 25H18q5-9 10 0h11l4 5 6-25 7 40 6-20h10q8-14 16 0H110"/><path class="flow" pathLength="100" d="M0 25H18q5-9 10 0h11l4 5 6-25 7 40 6-20h10q8-14 16 0H110"/></svg><svg class="wave w2" viewBox="0 0 110 50" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path opacity=".32" d="M0 25H18q5-9 10 0h11l4 5 6-25 7 40 6-20h10q8-14 16 0H110"/><path class="flow" pathLength="100" d="M0 25H18q5-9 10 0h11l4 5 6-25 7 40 6-20h10q8-14 16 0H110"/></svg></div><div class="stage"><div class="mail"><svg viewBox="0 0 74 48" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M2 22h13M8 29h7M8 15h10" stroke="#239c8c" stroke-width="2"/><rect x="22" y="7" width="46" height="34" rx="5" fill="#fff" stroke="#08635d" stroke-width="2"/><path d="M23 38l18-15h8l18 15" fill="#c3ebe1" stroke="#08635d" stroke-width="1.6"/><path d="M23 10l19 15q3 2 6 0l19-15" fill="#fafffc" stroke="#08635d" stroke-width="2"/></svg></div><div class="ok"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#087b63"/><path d="m9 16 5 5 9-10" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>Message sent successfully.</strong></div></div></header><div class="social"><a role="link" tabindex="0" data-profile="https://www.linkedin.com/in/melisaaktan/"><i><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="5" r="2"/><path d="M3 9h4v12H3zm6 0h4v1.7C16 7 21 8 21 14v7h-4v-6.5c0-3.4-4-3.1-4 .2V21H9Z"/></svg></i>LinkedIn</a><a role="link" tabindex="0" data-profile="https://www.instagram.com/aktanmelisa"><i><svg viewBox="0 0 24 24" fill="currentColor"><g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.4" cy="6.8" r="1.2"/></svg></i>Instagram</a><a role="link" tabindex="0" data-profile="https://www.facebook.com/melisa.aktan.7505"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.5 23V14H18l.6-4h-4.1V7.6c0-1.4.5-2 2.2-2H19V2.2c-1-.2-2.4-.3-3.6-.3C12 1.9 10 4 10 7.5V10H7v4h3v9z"/></svg></i>Facebook</a></div><form method="post"><input type="text" name="_honey" hidden autocomplete="off" tabindex="-1"><div class="row"><input name="name" maxlength="50" autocomplete="name" placeholder="Name" aria-label="Name" required><input name="email" maxlength="100" autocomplete="email" type="email" placeholder="Email" aria-label="Email" required></div><div class="message"><textarea aria-describedby="counter" name="message" rows="4" maxlength="500" placeholder="Message" aria-label="Message" required></textarea><span id="counter">0 / 500</span></div><div class="read"><input id="first" type="checkbox" required><label for="first"><span>I understand that I should not include personal medical information in my message.</span><span lang="uk">Я розумію, що не слід вказувати особисту медичну інформацію в повідомленні.</span></label></div>
-<div class="read" id="second"><input type="checkbox" disabled id="read" required aria-labelledby="both"><div id="both"><span><label for="read">I have read and understood the </label><button type="button" class="notice">Privacy Notice</button>.</span><span lang="uk"><label for="read">Я прочитав(-ла) і зрозумів(-ла) </label><button type="button" class="notice">Повідомлення про конфіденційність</button></span></div></div>
-<button class="send" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>Send</span></button><output role="status"></output></form></section></article><dialog aria-label="Privacy Notice" lang="en">
-<b>Privacy Notice</b>
-<p>This form is for general and academic enquiries to Melisa Aktan. Your name, email address, message and a submission ID are sent through Google Apps Script to handle your enquiry and reply to you. Please do not send medical information or urgent requests.</p>
-<p>To ask about access, correction or deletion of your data, contact Melisa Aktan through this form.</p>
-<div lang="uk"><b>Повідомлення про конфіденційність</b>
-<p>Ця форма призначена для загальних та академічних звернень до Меліси Актан. Ваше ім’я, електронна адреса, повідомлення та ідентифікатор звернення передаються через Google Apps Script для опрацювання звернення та надання відповіді. Не надсилайте медичні дані або термінові запити.</p>
-<p>З питань доступу до даних, їх виправлення або видалення звертайтеся до Меліси Актан через цю форму.</p></div>
-<button type="button">Close · Закрити</button></dialog>`;
+.c .read input:disabled+label{cursor:default}
+.c .read{gap:0}
+.c .read label{margin-left:8px}
+.c .read input[type=checkbox]{-webkit-appearance:none;appearance:none}
+@media(forced-colors:active){.c .read input[type=checkbox]{appearance:auto}}
+.c section{height:auto}
+</style><article class="c"><section><header aria-hidden="true"><div class="symbols"><span class="med steth"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6H9C6 6 5 8 5.6 12L7 19a10 10 0 0 0 20 0l1.4-7Q29 6 25 6h-3M12 4v4m10-4v4M17 29v2.5a10.5 10.5 0 0 0 21 0v-6"/><circle cx="38" cy="20" r="5.5"/><circle cx="38" cy="20" r="1.5" fill="currentColor" stroke="none"/></svg></span><span class="med plus"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"><path d="M18 6h12v12h12v12H30v12H18V30H6V18h12Z"/></svg></span><span class="med heart"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round"><path d="M24 41 7.7 25C-3 14 11 0 21 9l3 3 3-3c10-9 24 5 13.3 16Z"/><path d="M11 23h7l3-6 5 13 3-7h7"/></svg></span></div><div class="monitor"><svg class="wave w1" viewBox="0 0 110 50" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path opacity=".32" d="M0 25H18q5-9 10 0h11l4 5 6-25 7 40 6-20h10q8-14 16 0H110"/><path class="flow" pathLength="100" d="M0 25H18q5-9 10 0h11l4 5 6-25 7 40 6-20h10q8-14 16 0H110"/></svg><svg class="wave w2" viewBox="0 0 110 50" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path opacity=".32" d="M0 25H18q5-9 10 0h11l4 5 6-25 7 40 6-20h10q8-14 16 0H110"/><path class="flow" pathLength="100" d="M0 25H18q5-9 10 0h11l4 5 6-25 7 40 6-20h10q8-14 16 0H110"/></svg></div><div class="stage"><div class="mail"><svg viewBox="0 0 74 48" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M2 22h13M8 29h7M8 15h10" stroke="#239c8c" stroke-width="2"/><rect x="22" y="7" width="46" height="34" rx="5" fill="#fff" stroke="#08635d" stroke-width="2"/><path d="M23 38l18-15h8l18 15" fill="#c3ebe1" stroke="#08635d" stroke-width="1.6"/><path d="M23 10l19 15q3 2 6 0l19-15" fill="#fafffc" stroke="#08635d" stroke-width="2"/></svg></div><div class="ok"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#087b63"/><path d="m9 16 5 5 9-10" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>Message sent successfully.</strong></div></div></header><div class="social"><a role="link" tabindex="0" data-profile="https://www.linkedin.com/in/melisaaktan/"><i><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="5" r="2"/><path d="M3 9h4v12H3zm6 0h4v1.7C16 7 21 8 21 14v7h-4v-6.5c0-3.4-4-3.1-4 .2V21H9Z"/></svg></i>LinkedIn</a><a role="link" tabindex="0" data-profile="https://www.instagram.com/aktanmelisa"><i><svg viewBox="0 0 24 24" fill="currentColor"><g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.4" cy="6.8" r="1.2"/></svg></i>Instagram</a><a role="link" tabindex="0" data-profile="https://www.facebook.com/melisa.aktan.7505"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.5 23V14H18l.6-4h-4.1V7.6c0-1.4.5-2 2.2-2H19V2.2c-1-.2-2.4-.3-3.6-.3C12 1.9 10 4 10 7.5V10H7v4h3v9z"/></svg></i>Facebook</a></div><form method="post"><input type="text" name="_honey" hidden autocomplete="off" tabindex="-1"><div class="row"><input name="name" maxlength="50" autocomplete="name" placeholder="Name" aria-label="Name" required><input name="email" maxlength="100" autocomplete="email" type="email" placeholder="Email" aria-label="Email" required></div><div class="message"><textarea aria-describedby="counter" name="message" rows="4" maxlength="162" placeholder="Message" aria-label="Message" required></textarea><span id="counter">0 / 162</span></div><div class="read"><input id="ack" type="checkbox" required><label for="ack"><span lang="en">I understand that this form is not intended for medical consultations and confirm that my message contains no personal or medical information.</span><span lang="uk">Я розумію, що ця форма не призначена для медичних консультацій, і підтверджую, що моє повідомлення не містить особистої або медичної інформації.</span></label></div>
+<div class="read"><input id="consent" type="checkbox" required disabled><label for="consent"><span lang="en">I consent to being contacted regarding my enquiry.</span><span lang="uk">Я погоджуюся на те, щоб зі мною зв’язалися щодо мого звернення.</span></label></div>
+<button class="send" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>Send</span></button><output role="status"></output></form></section></article>`;
    const get=q=>root.querySelector(q);
    const form=get('form'),section=get('section'),btn=get('.send'),label=get('.send span'),out=get('output');
 
@@ -144,45 +134,39 @@ article.c{width:100%}
     a.onclick=visit;
     a.onkeydown=e=>{if(e.key==='Enter'&&!e.repeat){e.preventDefault();visit()}};
    });
-   const box=get('#read'),notice=get('dialog');
-   const first=get('#first');
+   const ack=get('#ack'),box=get('#consent');
    const message=get('textarea'),counter=get('#counter');
+   const name=get('[name=name]'),email=get('[name=email]');
+   let sending=false,previous=message.value;
    function count(){
-    const used=message.value.length;
-    counter.textContent=used+' / '+message.maxLength;
-    counter.dataset.level=used>=475?'limit':used>=400?'warn':'normal';
+    counter.textContent=message.value.length+' / '+message.maxLength;
    }
-   message.addEventListener('input',count);
-   count();
-   let sending=false;
+   function valid(){
+    return [name,email,message].every(field=>field.value.trim()&&field.value.length<=field.maxLength&&field.validity.valid)
+     && /^[^@\s<>;,]+@[^@\s<>;,]+\.[^@\s<>;,]+$/.test(email.value.trim());
+   }
    function sync(){
-    if(!first.checked)box.checked=false;
-    first.disabled=sending;
-    box.disabled=sending||!first.checked;
-    btn.disabled=sending||!first.checked||!box.checked;
+    if(previous!==message.value){
+     previous=message.value;
+     ack.checked=false;
+    }
+    count();
+    if(!ack.checked)box.checked=false;
+    ack.disabled=sending;
+    box.disabled=sending||!ack.checked;
+    btn.disabled=sending||!ack.checked||!box.checked||!valid();
    }
-   first.onchange=box.onchange=sync;
+   form.oninput=()=>{out.textContent='';sync()};
+   form.onchange=sync;
    sync();
-   root.querySelectorAll('.notice').forEach(link=>link.onclick=()=>notice.showModal());
-   get('dialog button').onclick=()=>notice.close();
-   notice.onkeydown=e=>e.stopPropagation();
    let pending;
-   form.oninput=()=>{out.textContent=''};
    form.onsubmit=async e=>{
     e.preventDefault();
-    if(sending||!first.checked||!box.checked)return;
-    for(const field of root.querySelectorAll('[maxlength]')){
-     if(field.value.length>field.maxLength){field.focus();out.textContent='Please shorten your '+field.name+'.';return}
-    }
+    sync();
+    if(btn.disabled)return;
     const body=new URLSearchParams(new FormData(form));
     if(body.get('_honey'))return;
-    for(const k of ['name','email','message']){
-     const val=body.get(k).trim();
-     if(!val || (k==='email'&&!/^[^@\s<>;,]+@[^@\s<>;,]+\.[^@\s<>;,]+$/.test(val))){
-      form.elements.namedItem(k).focus();out.textContent='Please check your '+k+'.';return;
-     }
-     body.set(k,val);
-    }
+    for(const k of ['name','email','message'])body.set(k,body.get(k).trim());
     const key=body.toString();
     if(pending?.key!==key){
      const id='xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{
@@ -209,7 +193,7 @@ article.c{width:100%}
     }catch(err){out.textContent='Submission not confirmed. Please try again.'}
     finally{
      clearTimeout(timer);section.className='';btn.classList.remove('complete');
-     sending=false;sync();btn.removeAttribute('aria-label');label.textContent='Send';fields.forEach(f=>f.readOnly=false);
+     fields.forEach(f=>f.readOnly=false);sending=false;sync();btn.removeAttribute('aria-label');label.textContent='Send';
     }
    };
   }
