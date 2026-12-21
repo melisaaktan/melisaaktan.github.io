@@ -243,17 +243,21 @@ article.c{width:100%}
   tick(start);
  }
  function dismiss(){if(!closing&&d.open)move(0)}
- for(const a of document.querySelectorAll('nav a[data-route="contact.html"]')){
-  a.setAttribute('aria-haspopup','dialog');
-  a.addEventListener('click',e=>{
-   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
-   e.preventDefault();
+ const trigger = document.querySelector('nav a[data-route="contact.html"]');
+ d.openContact = (a = trigger || document.querySelector('[data-ma-header]')) => {
    if(d.open)return;
    opener=a;
    progress=0;
    d.showModal();
    document.body.classList.add('contact-modal-open');
    position();d.scrollTop=0;move(1);
+ };
+ for(const a of document.querySelectorAll('nav a[data-route="contact.html"]')){
+  a.setAttribute('aria-haspopup','dialog');
+  a.addEventListener('click',e=>{
+   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+   e.preventDefault();
+   d.openContact(a);
   });
  }
  d.querySelector('.contact-close').onclick=dismiss;
