@@ -594,4 +594,17 @@ p.onclick=()=>go((target??current())-1);n.onclick=()=>go((target??current())+1);
  dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});
  dialog.addEventListener('close',()=>{document.body.classList.remove('ma-profile-open');opener.focus();});
 })();
-</script><script src="assets/js/new-year.js?v=125"></script><script src="assets/js/navigation.js?v=136"></script></body></html>
+</script><script src="assets/js/new-year.js?v=125"></script><script src="assets/js/navigation.js?v=136"></script><script>
+if (location.hash === '#professional-experience') {
+  const career = document.querySelector('.career-overlay');
+  if (career && career.showModal) {
+    career.showModal();
+    document.body.classList.add('career-modal-open');
+    career.addEventListener('close', () => {
+      if (location.hash === '#professional-experience') {
+        history.replaceState(history.state, '', location.href.split('#')[0]);
+      }
+    }, {once: true});
+  }
+}
+</script></body></html>
