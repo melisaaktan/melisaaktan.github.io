@@ -607,4 +607,17 @@ if (location.hash === '#professional-experience') {
     }, {once: true});
   }
 }
+</script><script>
+document.addEventListener('DOMContentLoaded', () => {
+  if (location.hash !== '#contact') return;
+  const link = document.querySelector('nav a[data-route="contact.html"][aria-haspopup="dialog"]');
+  const dialog = document.querySelector('.contact-overlay');
+  if (!link || !dialog) return;
+  dialog.addEventListener('close', () => {
+    if (location.hash === '#contact') {
+      history.replaceState(history.state, '', location.href.split('#')[0]);
+    }
+  }, {once: true});
+  link.click();
+}, {once: true});
 </script></body></html>
