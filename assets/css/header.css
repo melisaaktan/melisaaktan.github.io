@@ -53,3 +53,4 @@ header.site-header{box-sizing:border-box;width:100%;max-width:1200px;margin:auto
 @font-face{font-family:MARaleway;src:url('../fonts/Raleway-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
 .site-header .ma-butterfly{rotate:10deg}
 .site-header .ma-student{font:700 9px MARaleway,Arial,sans-serif;letter-spacing:.8px;text-transform:none}
+.site-header .ma-signature{position:relative;left:1px}
