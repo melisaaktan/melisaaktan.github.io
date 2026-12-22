@@ -49,3 +49,7 @@ header.site-header{box-sizing:border-box;width:100%;max-width:1200px;margin:auto
 .site-header .brand .ma-signature,.site-header .brand img{pointer-events:none}
 
 .site-header .brand{gap:0}.site-header .ma-signature{margin-left:clamp(-6.25px,-.49vw,-4.7px)}.site-header .ma-butterfly{z-index:1}@media(max-width:760px){.site-header .ma-signature{margin-left:-4.7px}}
+
+@font-face{font-family:MARaleway;src:url('../fonts/Raleway-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+.site-header .ma-butterfly{rotate:10deg}
+.site-header .ma-student{font:700 9px MARaleway,Arial,sans-serif;letter-spacing:.8px;text-transform:none}
