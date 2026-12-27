@@ -65,8 +65,7 @@ header.site-header{box-sizing:border-box;width:100%;max-width:1200px;margin:auto
 .site-header .ma-butterfly::after{
  content:"Home";
  position:absolute;
- top:100.5%;
- top:calc(100.5% + 5px * (1 - cos(var(--fold,0deg))) * 2);
+ top:calc(100.5% + 5px);
  left:50%;
  transform:translate(-50%,-50%) scaleX(.74);
  font:400 11px/1 MAAllura,cursive;
