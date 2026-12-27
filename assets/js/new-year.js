@@ -1,4 +1,4 @@
-/* MA v125. Decorative layer, measured against the existing layout. */
+/* MA v154. Decorative layer, measured against the existing layout. */
 (()=>{
  const base=new URL('../images/new-year.png',document.currentScript.src).href;
  let stop=null,timer;
@@ -13,16 +13,15 @@
  }
  function start(){
  const head=document.querySelector('[data-ma-header]'),brand=head.querySelector('.brand'),nav=head.querySelector('nav');
- let hero=document.querySelector('.hero-profile'),photo=hero?.querySelector('.hero-pre-open img');
  const layer=document.createElement('div');layer.setAttribute('aria-hidden','true');layer.id='ma-winter';
  layer.style.cssText='position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:3;contain:strict';
- const sides=[[216,1456],[216,1456],[1188,144],[330,330]].map(([width,height])=>{
+ const sides=[[216,1456],[216,1456],[1188,144],[330,330],[330,330]].map(([width,height])=>{
   const el=document.createElement('canvas');Object.assign(el,{width,height});
   el.style.cssText='position:absolute;display:none;pointer-events:none;max-width:none';layer.append(el);return el
  });
  document.body.append(layer);
  let frame,layoutFrame,closed=false;
- const enabled=[false,false,false,false];
+ const enabled=sides.map(()=>false);
  function place(i,x,y,w,h){
   const st=sides[i].style;
   enabled[i]=w>0&&h>0&&y+h>0&&y<innerHeight;
@@ -37,37 +36,22 @@
    const box=e.getBoundingClientRect();gap=Math.min(gap,box.left,W-box.right)
   }
   const sh=H*.919,sw=gap>=56?Math.min(sh*108/728,gap-8):0;
-  place(0,(gap-sw)/2,(H-sh)/2,sw,sh);place(1,W-(gap+sw)/2,(H-sh)/2,sw,sh);
+  const b=sw?Math.min(110,gap-6,sh*.133):0,top=(H-sh)/2,offset=.76*b;
+  for(let i of [0,1]){
+    const mid=i?W-gap/2:gap/2;
+    place(i,mid-sw/2,top+offset,sw,sh-offset);
+    place(3+i,mid-b/2,top,b,b);
+  }
   const l=brand.getBoundingClientRect().right+16,right=nav.getBoundingClientRect().left-16;
   const ww=right-l>=290?Math.min(right-l,594):0,wh=ww*72/594;
   place(2,(l+right-ww)/2,r.top+r.height-wh-5,ww,wh);
-  let size=0,x=0,y=0;
-  if(photo&&W>760){
-   const box=photo.getBoundingClientRect(),rightEdge=box.left-9;
-   const textBounds=sel=>{const range=document.createRange();range.selectNodeContents(hero.querySelector(sel));return range.getBoundingClientRect()};
-   const left=Math.max(...['.eyebrow','h1','h2'].map(sel=>textBounds(sel).right))+5;
-   const top=Math.max(hero.getBoundingClientRect().top+8,box.top-5),bottom=textBounds('p').top-5;
-   size=Math.min(110,rightEdge-left,bottom-top);
-   if(size<64)size=0;
-   x=(left+rightEdge-size)/2;y=top+Math.max(0,Math.min(6,(bottom-top-size)/2));
-  }
-  place(3,x,y,size,size)
  }
  function requestLayout(){if(!layoutFrame&&!closed)layoutFrame=requestAnimationFrame(layout)}
  const ro=new ResizeObserver(requestLayout);
- for(const el of [head,brand,nav,hero,photo,layer])if(el)ro.observe(el);
+ for(const el of [head,brand,nav,layer])if(el)ro.observe(el);
  window.addEventListener('scroll',requestLayout,{passive:true});window.addEventListener('resize',requestLayout);
  document.fonts.ready.then(requestLayout);layout();
- function contentChanged(){
-   if(hero)ro.unobserve(hero);
-   if(photo)ro.unobserve(photo);
-   hero=document.querySelector('.hero-profile');
-   photo=hero?.querySelector('.hero-pre-open img');
-   if(hero)ro.observe(hero);
-   if(photo)ro.observe(photo);
-   requestLayout();
- }
- window.addEventListener('ma-content',contentChanged);
+ window.addEventListener('ma-content',requestLayout);
  const deco=new Image();
 let mode=0,t=0,prev=0,c,seed,ink='#363738',accent;
 const {sin,cos,PI}=Math,rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
@@ -350,6 +334,12 @@ function render(){
  if(!enabled[i]){sides[i]=dest[i];continue}let v=dest[i],ctx=v.getContext('2d');ctx.clearRect(0,0,v.width,v.height);ctx.globalAlpha=1-mix;ctx.drawImage(layers[0][i],0,0);
  if(mix){ctx.globalAlpha=mix;ctx.globalCompositeOperation='lighter';ctx.drawImage(layers[1][i],0,0);ctx.globalCompositeOperation='source-over'}ctx.globalAlpha=1;sides[i]=v
  }
+ // Copy the blended badge without mirroring its lettering.
+ if(enabled[4]){
+   const ctx=dest[4].getContext('2d');
+   ctx.globalCompositeOperation='copy';
+   ctx.drawImage(dest[3],0,0);
+ }
  mode=k;if(enabled[2])walk();}
 
  function loop(now){
@@ -368,7 +358,7 @@ function render(){
   frame=requestAnimationFrame(loop)
  }
  reset();deco.src=base;frame=requestAnimationFrame(loop);
- return ()=>{closed=true;window.removeEventListener('ma-content',contentChanged);cancelAnimationFrame(frame);cancelAnimationFrame(layoutFrame);ro.disconnect();window.removeEventListener('resize',requestLayout);window.removeEventListener('scroll',requestLayout);layer.remove()}
+ return ()=>{closed=true;window.removeEventListener('ma-content',requestLayout);cancelAnimationFrame(frame);cancelAnimationFrame(layoutFrame);ro.disconnect();window.removeEventListener('resize',requestLayout);window.removeEventListener('scroll',requestLayout);layer.remove()}
  }
  document.addEventListener('visibilitychange',sync);window.addEventListener('pageshow',sync);sync()
 })();
