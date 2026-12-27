@@ -54,3 +54,31 @@ header.site-header{box-sizing:border-box;width:100%;max-width:1200px;margin:auto
 .site-header .ma-butterfly{rotate:10deg}
 .site-header .ma-student{font:700 9px MARaleway,Arial,sans-serif;letter-spacing:.8px;text-transform:none}
 .site-header .ma-signature{position:relative;left:1px}
+
+/* The Home label belongs to the fixed link, independent of wing motion. */
+@font-face{
+ font-family:MAAllura;
+ src:url('../fonts/allura-latin-400-normal.woff2') format('woff2');
+ font-weight:400;
+ font-display:swap;
+}
+.site-header .ma-butterfly::after{
+ content:"Home";
+ position:absolute;
+ top:100.5%;
+ top:calc(100.5% + 5px * (1 - cos(var(--fold,0deg))) * 2);
+ left:50%;
+ transform:translate(-50%,-50%) scaleX(.74);
+ font:400 11px/1 MAAllura,cursive;
+ letter-spacing:normal;
+ text-transform:none;
+ color:#731441;
+ paint-order:stroke fill;
+ -webkit-text-stroke:.3px #731441;
+ text-shadow:0 0 3px white;
+ cursor:pointer;
+ pointer-events:auto;
+}
+@media(max-width:760px){
+ .site-header .ma-butterfly::after{font-size:9.5px}
+}
